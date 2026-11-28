@@ -27,8 +27,7 @@
   /* ---------- pages (one window per page) ---------- */
   var PAGES = [
     { id: 'research',     file: 'research.html',     label: 'Curiosity',    desc: 'What I am curious about: the questions behind the work.' },
-    { id: 'publications', file: 'publications.html', label: 'Publications', desc: 'Journal articles and a book chapter.' },
-    { id: 'conferences',  file: 'conferences.html',  label: 'Conferences',  desc: 'Conferences, seminars and talks.' },
+    { id: 'communications', file: 'communications.html', label: 'Research Communications', desc: 'Theses, journal articles, a book chapter, conferences and seminars.' },
     { id: 'people',       file: 'people.html',       label: 'People',       desc: 'The people and places on the path so far.' },
     { id: 'cv',           file: 'cv.html',           label: 'CV',           desc: 'Experience, education, awards and methods.' },
     { id: 'teaching',     file: 'teaching.html',     label: 'Teaching',     desc: 'Courses at Vikram Dev University and study material.' },
@@ -69,6 +68,19 @@
       '<a href="#" data-top class="hv-teal" style="font-family:\'JetBrains Mono\',monospace;font-size:13.5px;color:#8a857b">Back to top ↑</a>' +
       '</div></div></footer>';
   }
+
+  /* ---------- theses ---------- */
+  $('theses-list').innerHTML = each(S.theses, function (t) {
+    var mono = "font-family:'JetBrains Mono',monospace;";
+    var link = t.url
+      ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener" class="hv-teal-b" style="font-size:15px;color:#2f6f6a;border-bottom:1px solid #b6d0cc;padding-bottom:2px">Read the thesis on Shodhganga →</a>'
+      : '<span style="' + mono + 'font-size:13px;color:#8a857b">Shodhganga link coming soon</span>';
+    return '<div class="hv-card" style="background:#fbfaf7;border:1px solid #e7e1d6;border-radius:8px;padding:20px 22px 22px">' +
+      '<div style="' + mono + 'font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:#2f6f6a;margin-bottom:8px">' + esc(t.degree) + ' · ' + esc(t.years) + '</div>' +
+      '<h3 style="font-family:\'Spectral\',serif;font-weight:500;font-size:21px;letter-spacing:-0.01em;line-height:1.3;margin-bottom:8px">' + esc(t.title || t.topic || t.degree) + '</h3>' +
+      '<div style="font-size:15px;line-height:1.55;color:#6b665d;margin-bottom:14px">' + esc(t.school) + (t.supervisor ? '. Supervisor: ' + esc(t.supervisor) : '') + '</div>' +
+      link + '</div>';
+  });
 
   /* ---------- home: links to every page ---------- */
   $('exploreGrid').innerHTML = each(PAGES, function (p) {

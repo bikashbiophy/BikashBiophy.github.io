@@ -16,7 +16,7 @@ window.SITE = {
   degree: "(Ph.D.)",
   tagline: "Single-Molecule Biophysicist",
   email: "mailofbikash@gmail.com",
-  updated: "August 2026",      // footer "Updated ..." text
+  updated: "November 2026",      // footer "Updated ..." text
   copyrightYear: "2026",
 
   introHtml: "I'm a biophysicist interested in studying <em>biomolecular interactions using ensemble and single-molecule biophysics</em>. I work mainly on intrinsically disordered proteins: their conformational dynamics, their self-association, and how they drive the formation of biomolecular condensates.",
@@ -64,6 +64,14 @@ window.SITE = {
     { title: "IDP conformational dynamics", body: "Conformational ensembles and chain reconfiguration of disordered regions, by smFRET and nanosecond FCS." },
     { title: "Self-association & condensates", body: "Dynamic oligomerisation, phase diagrams and the condensates disordered proteins build." },
     { title: "Single-molecule tool development", body: "Building and aligning home-built FCS instrumentation, and developing measurement and analysis workflows for it." }
+  ],
+
+  // ---------- Theses (Research Communications page) ----------
+  // Newest first. When Shodhganga is back, paste each thesis title and link below.
+  // title: exact thesis title (leave "" to show the topic instead)   url: Shodhganga handle link
+  theses: [
+    { degree: "Ph.D. in Physics", years: "2015 – 2020", school: "IIT (ISM) Dhanbad", supervisor: "Prof. Umakanta Tripathy", topic: "Ph.D. thesis", title: "", url: "" },
+    { degree: "M.Phil. in Physics", years: "2013 – 2014", school: "Utkal University", topic: "M.Phil. thesis on ferrofluids", title: "", url: "" }
   ],
 
   // ---------- Publications (newest first) ----------
