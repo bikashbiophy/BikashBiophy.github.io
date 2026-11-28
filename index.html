@@ -316,7 +316,10 @@
     </div>
     <div data-r="footbottom" style="max-width:1360px;margin:0 auto;padding:0 48px 34px">
       <div style="border-top:1px solid #332f29;padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-        <span id="copyright" style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#8a857b"></span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center">
+          <span id="copyright" style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#8a857b"></span>
+          <span id="visitors" style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#8a857b;display:none"></span>
+        </div>
         <a href="#top" class="hv-teal" style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#8a857b">Back to top ↑</a>
       </div>
     </div>
@@ -538,6 +541,19 @@
     '<a href="mailto:' + esc(S.email) + '" title="Email" aria-label="Email" class="hv-socf" style="--hc:#fbfaf7;--bc:#9fc9c3;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid #3c382f;color:#b8b2a6">' + envelope(18) + '</a>' +
     each(S.social, footIcon);
   $('copyright').textContent = '© ' + S.copyrightYear + ' ' + S.name + ' · Updated ' + S.updated;
+  /* ---------- visitor counter (GoatCounter) ---------- */
+  try {
+    fetch('https://bikashbiophy.goatcounter.com/counter/TOTAL.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var n = d.count_unique || d.count;
+        if (!n) { return; }
+        var v = $('visitors');
+        v.textContent = n + ' visitors';
+        v.style.display = '';
+      })
+      .catch(function () {});
+  } catch (err) {}
   /* ---------- highlight current section in nav ---------- */
   try {
     var links = [].slice.call(document.querySelectorAll('a.hv-nav'));
