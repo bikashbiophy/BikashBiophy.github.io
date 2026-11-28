@@ -22,8 +22,11 @@ window.SITE = {
   introHtml: "I'm a biophysicist interested in studying <em>biomolecular interactions using ensemble and single-molecule biophysics</em>. I work mainly on intrinsically disordered proteins: their conformational dynamics, their self-association, and how they drive the formation of biomolecular condensates.",
 
   portrait: { src: "assets/bikash-portrait.jpg", alt: "Dr. Bikash Chandra Swain" },
-  role: "Guest Faculty, Physics",
-  affiliation: { name: "Vikram Dev University", url: "https://vikramdevuniversity.ac.in/#/home", place: "Jayapur, Odisha" },
+  role: "Assistant Professor (Guest Faculty), Physics",
+  affiliation: {
+    department: { name: "Department of Physics", url: "https://physics-vdu.github.io/" },
+    name: "Vikram Dev University", url: "https://vikramdevuniversity.ac.in/#/home", place: "Jayapur, Odisha"
+  },
   formerly: {
     links: [
       { name: "ARNA Lab", url: "https://arna.cnrs.fr/en/home-page/" },
@@ -115,7 +118,7 @@ window.SITE = {
 
   // ---------- CV ----------
   experience: [
-    { role: "Guest Faculty in Physics", years: "Aug 2026 – present", org: "Department of Physics, Vikram Dev University, Jayapur, Odisha, India" },
+    { role: "Assistant Professor (Guest Faculty), Physics", years: "Aug 2026 – present", org: "Department of Physics, Vikram Dev University, Jayapur, Odisha, India" },
     { role: "Postdoctoral Researcher", years: "2021 – 2024", org: "Aznauryan group, ARNA Lab (INSERM U1212 / CNRS UMR5320), IECB / University of Bordeaux, France" },
     { role: "Ph.D. Researcher", years: "2015 – 2020", org: "Department of Physics, IIT (ISM) Dhanbad, India. Supervisor: Prof. Umakanta Tripathy" }
   ],
@@ -127,9 +130,57 @@ window.SITE = {
     { degree: "B.Sc. Physics (Hons.)", school: "S.V.M. (Autonomous) College, Jagatsinghpur · Utkal University", years: "2008 – 2011" }
   ],
 
+  // ---------- Teaching window ----------
+  // Shown in the "Teaching" tab. Each course card shows only the fields you fill in.
+  // units: [{ label, title }]   books: [ "..." ]   items: [ "..." ] (for practicals)
+  teachingPage: {
+    term: "2026–27 odd semester · Department of Physics, Vikram Dev University",
+    leadHtml: "I teach in the <a href=\"https://physics-vdu.github.io/\" target=\"_blank\" rel=\"noopener\" class=\"hv-teal-b\" style=\"color:#4a463f;border-bottom:1px solid #b6d0cc\">Department of Physics, Vikram Dev University</a>. Below are the papers I am teaching this semester. Syllabus, slides, lecture notes and model questions are shared on the department website.",
+    materialsUrl: "https://physics-vdu.github.io/faculty-details.html?id=bikash-chandra-swain#materials",
+    profileUrl: "https://physics-vdu.github.io/faculty-details.html?id=bikash-chandra-swain",
+    departmentUrl: "https://physics-vdu.github.io/",
+    courses: [
+      {
+        code: "P105",
+        level: "M.Sc. Physics · 1st year (PG)",
+        title: "Indian Knowledge System (IKS)",
+        about: "Paper title: Foundations of Physical Sciences in IKS. A new paper that reads classical Indian thought on knowledge, matter, time and the sky alongside the physics students already know, and traces how materials science and modern physics grew in India.",
+        units: [
+          { label: "Unit 1 · Part 1", title: "Epistemology of Science (Pramāṇa Śāstra)" },
+          { label: "Unit 1 · Part 2", title: "Ancient Indian Atomism (Paramāṇu Vāda)" },
+          { label: "Unit 2", title: "Observational Frameworks, Time Measurement and Calendrics" },
+          { label: "Unit 3", title: "Indian Astronomy and Celestial Mechanics" },
+          { label: "Unit 4", title: "Development of Materials Science and Modern Physics in India" }
+        ],
+        materials: true
+      },
+      {
+        code: "CC-XII",
+        level: "B.Sc. (Hons) Physics",
+        title: "Quantum Mechanics",
+        about: "Core quantum mechanics: the Schrödinger equation, operators and commutation algebra, and Hermitian operators and their properties.",
+        books: ["M. Das and P. K. Jena"]
+      },
+      {
+        code: "MIN-I(3)",
+        level: "B.Sc. · Minor",
+        title: "Digital Systems",
+        about: "Digital electronics from first principles: basic circuits, diodes and transistors, logic gates and the DL, DTL and TTL logic families, then shift registers, 4-bit counters and computer organization.",
+        books: ["Digital Circuits and Logic Design, Samuel C. Lee", "Digital Principles and Applications, Malvino, Leach and Saha"]
+      },
+      {
+        code: "Practicals",
+        level: "B.Sc. · Laboratory",
+        title: "Laboratory courses",
+        items: ["Mechanics Lab", "Digital Systems Lab"]
+      }
+    ]
+  },
+
+  // CV list (short)
   teaching: [
-    { level: "B.Sc.", courses: ["Quantum Mechanics and Application", "Digital Systems (Minor)", "Practical: Mechanics", "Practical: Digital Systems"] },
-    { level: "M.Sc. (PG)", courses: ["Indian Knowledge System in Physics"] }
+    { level: "B.Sc.", courses: ["Quantum Mechanics and Application", "Digital Systems (Minor)", "Mechanics Lab", "Digital Systems Lab"] },
+    { level: "M.Sc. (PG)", courses: ["Indian Knowledge System (IKS)"] }
   ],
 
   awards: [
